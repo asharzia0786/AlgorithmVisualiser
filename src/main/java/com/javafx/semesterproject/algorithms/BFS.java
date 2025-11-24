@@ -1,7 +1,6 @@
 package com.javafx.semesterproject.algorithms;
 
 import com.javafx.semesterproject.model.*;
-
 import java.util.*;
 
 public class BFS {
