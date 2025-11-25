@@ -1,6 +1,5 @@
 package com.javafx.semesterproject.model;
 
-
 public class Node {
     private final int row;
     private final int col;
