@@ -1,0 +1,62 @@
+/* Root VBox styling */
+.controls {
+    -fx-background-color: #f7f9fc;
+    -fx-padding: 15;
+    -fx-spacing: 15;
+    -fx-border-color: #d0d0d0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+/* Labels */
+.controls Label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+/* Buttons */
+.controls Button {
+    -fx-background-color: #4a90e2;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.controls Button:hover {
+    -fx-background-color: #357ab7;
+}
+
+/* ComboBox */
+.controls ComboBox {
+    -fx-font-size: 13px;
+    -fx-padding: 5;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #cccccc;
+}
+
+.controls ComboBox:hover {
+    -fx-border-color: #4a90e2;
+}
+
+/* Slider */
+.controls Slider {
+    -fx-pref-width: 200px;
+}
+
+.controls .track {
+    -fx-background-color: #e0e0e0;
+    -fx-background-insets: 0.25;
+    -fx-background-radius: 5;
+}
+
+.controls .thumb {
+    -fx-background-color: #4a90e2;
+    -fx-background-radius: 10;
+}
