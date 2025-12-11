@@ -23,45 +23,45 @@ public class BFS {
     }
 
     public Result solve() {
-        int sr = grid.getStartRow(), sc = grid.getStartCol();
-        int er = grid.getEndRow(), ec = grid.getEndCol();
+        int startRow = grid.getStartRow(), startCol = grid.getStartCol();
+        int endRow = grid.getEndRow(), endCol = grid.getEndCol();
 
         int rows = grid.getRows(), cols = grid.getCols();
-        int[][] g = grid.getCells();
+        int[][] gridCells = grid.getCells();
 
         boolean[][] visited = new boolean[rows][cols];
         int[][][] prev = new int[rows][cols][2];
 
-        Queue<int[]> q = new LinkedList<>();
-        q.add(new int[]{sr, sc});
-        visited[sr][sc] = true;
+        Queue<int[]> queue = new LinkedList<>();
+        queue.add(new int[]{startRow, startCol});
+        visited[startRow][startCol] = true;
 
         List<int[]> visitedOrder = new ArrayList<>();
         int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
 
         boolean found = false;
-        while(!q.isEmpty()) {
-            int[] cur = q.poll();
+        while(!queue.isEmpty()) {
+            int[] cur = queue.poll();
             int r = cur[0], c = cur[1];
             visitedOrder.add(new int[]{r,c});
-            if (r==er && c==ec) { found = true; break; }
+            if (r==endRow && c==endCol) { found = true; break; }
             for(int[] d: dirs) {
-                int nr=r+d[0], nc=c+d[1];
-                if(nr>=0 && nr<rows && nc>=0 && nc<cols && g[nr][nc]==0 && !visited[nr][nc]){
-                    visited[nr][nc]=true;
-                    prev[nr][nc][0]=r; prev[nr][nc][1]=c;
-                    q.add(new int[]{nr,nc});
+                int newRows=r+d[0], newCols=c+d[1];
+                if(newRows>=0 && newRows<rows && newCols>=0 && newCols<cols && gridCells[newRows][newCols]==0 && !visited[newRows][newCols]){
+                    visited[newRows][newCols]=true;
+                    prev[newRows][newCols][0]=r; prev[newRows][newCols][1]=c;
+                    queue.add(new int[]{newRows,newCols});
                 }
             }
         }
 
         List<int[]> path = new ArrayList<>();
         if(found){
-            int r=er, c=ec;
-            while(!(r==sr && c==sc)){
+            int r=endRow, c=endCol;
+            while(!(r==startRow && c==startCol)){
                 path.add(new int[]{r,c});
-                int pr=prev[r][c][0], pc=prev[r][c][1];
-                r=pr; c=pc;
+                int prevRow=prev[r][c][0], prevCol=prev[r][c][1];
+                r=prevRow; c=prevCol;
             }
             Collections.reverse(path);
         }

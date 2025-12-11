@@ -21,8 +21,8 @@ public class DFS {
     }
 
     public Result solve() {
-        int sr = grid.getStartRow(), sc = grid.getStartCol();
-        int er = grid.getEndRow(), ec = grid.getEndCol();
+        int startRow = grid.getStartRow(), startCol = grid.getStartCol();
+        int endRow = grid.getEndRow(), endCol = grid.getEndCol();
         int rows = grid.getRows(), cols = grid.getCols();
         int[][] g = grid.getCells();
 
@@ -30,7 +30,7 @@ public class DFS {
         int[][][] prev = new int[rows][cols][2];
 
         Stack<int[]> stack = new Stack<>();
-        stack.push(new int[]{sr, sc});
+        stack.push(new int[]{startRow, startCol});
 
         List<int[]> visitedOrder = new ArrayList<>();
         int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
@@ -42,14 +42,14 @@ public class DFS {
             if(visited[r][c]) continue;
             visited[r][c]=true;
             visitedOrder.add(new int[]{r,c});
-            if(r==er && c==ec){ found=true; break; }
+            if(r==endRow && c==endCol){ found=true; break; }
 
             List<int[]> neighbors = new ArrayList<>();
             for(int[] d: dirs){
-                int nr=r+d[0], nc=c+d[1];
-                if(nr>=0 && nr<rows && nc>=0 && nc<cols && g[nr][nc]==0 && !visited[nr][nc]){
-                    neighbors.add(new int[]{nr,nc});
-                    prev[nr][nc][0]=r; prev[nr][nc][1]=c;
+                int newRow=r+d[0], newCol=c+d[1];
+                if(newRow>=0 && newRow<rows && newCol>=0 && newCol<cols && g[newRow][newCol]==0 && !visited[newRow][newCol]){
+                    neighbors.add(new int[]{newRow,newCol});
+                    prev[newRow][newCol][0]=r; prev[newRow][newCol][1]=c;
                 }
             }
             Collections.shuffle(neighbors);
@@ -58,11 +58,11 @@ public class DFS {
 
         List<int[]> path = new ArrayList<>();
         if(found){
-            int r=er, c=ec;
-            while(!(r==sr && c==sc)){
+            int r=endRow, c=endCol;
+            while(!(r==startRow && c==startCol)){
                 path.add(new int[]{r,c});
-                int pr=prev[r][c][0], pc=prev[r][c][1];
-                r=pr; c=pc;
+                int prevRow=prev[r][c][0], prevCols=prev[r][c][1];
+                r=prevRow; c=prevCols;
             }
             Collections.reverse(path);
         }
