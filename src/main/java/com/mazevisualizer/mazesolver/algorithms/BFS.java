@@ -65,7 +65,6 @@ public class BFS {
             }
             Collections.reverse(path);
         }
-
         return new Result(visitedOrder, path);
     }
 }
